@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+  }
+/* 
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f4f5fb;
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+
+background: url("https://www.magnific.com/free-photos-vectors/inventory-background") no-repeat center center fixed;
+ background-size: cover;
+
+
+} */
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://static.vecteezy.com/system/resources/thumbnails/012/494/550/small/inventory-control-system-concept-professional-manager-and-worker-are-checking-goods-and-stock-supply-inventory-management-with-goods-demand-vector.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+
+
+.register-container {
+width: 400px;
+max-width: 100%;
+background: white;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+color: #5b5ce2;
+text-align: center;
+margin-bottom: 10px;
+}
+
+.subtitle {
+color: #666;
+font-size: 14px;
+text-align: center;
+margin-bottom: 25px;
+}
+
+label {
+display: block;
+margin: 15px 0 6px;
+font-weight: bold;
+color: #333;
+}
+
+input {
+width: 100%;
+padding: 11px;
+border: 1px solid #ccc;
+border-radius: 6px;
+font-size: 14px;
+}
+
+input:focus {
+outline: none;
+border-color: #5b5ce2;
+}
+
+button {
+width: 100%;
+margin-top: 22px;
+padding: 12px;
+background: #5b5ce2;
+color: white;
+border: none;
+border-radius: 6px;
+font-size: 16px;
+cursor: pointer;
+}
+
+button:hover {
+background: #4647c9;
+}
+
+.login-link {
+text-align: center;
+margin-top: 20px;
+font-size: 14px;
+}
+
+.login-link a {
+color: #5b5ce2;
+text-decoration: none;
+font-weight: bold;
+}
+
+#message {
+color: red;
+text-align: center;
+font-size: 14px;
+}

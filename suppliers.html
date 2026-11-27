@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers | Inventory Management</title>
+    <link rel="stylesheet" href="css/suppliers.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">IS</div>
+            <div>
+                <h2>StockFlow</h2>
+                <p>Inventory System</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <span class="menu-icon">▦</span> Dashboard
+            </a>
+
+            <a href="products.html" class="menu-item">
+                <span class="menu-icon">▤</span> Products
+            </a>
+
+            <a href="categories.html" class="menu-item">
+                <span class="menu-icon">▧</span> Categories
+            </a>
+
+            <a href="suppliers.html" class="menu-item active">
+                <span class="menu-icon">♙</span> Suppliers
+            </a>
+
+            <a href="stock-management.html" class="menu-item">
+                <span class="menu-icon">⇄</span> Stock Management
+            </a>
+
+            <a href="activity-logs.html" class="menu-item">
+                <span class="menu-icon">☷</span> Activity Logs
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">A</div>
+            <div class="profile-info">
+                <h4>Admin User</h4>
+                <p>Administrator</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>Suppliers Management</h2>
+                <p>Manage your suppliers and their contact information.</p>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn"
+                        id="notification-btn"
+                        type="button"
+                        title="Notifications">♧</button>
+
+                <div class="topbar-avatar">A</div>
+            </div>
+
+        </header>
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Suppliers</h1>
+                <p>Manage supplier details and monitor your supplier network.</p>
+            </div>
+
+            <button class="primary-btn"
+                    id="add-supplier-btn"
+                    type="button">
+                <span>＋</span> Add Supplier
+            </button>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Suppliers</span>
+                    <div class="stat-icon purple">♙</div>
+                </div>
+                <h2 id="total-suppliers">0</h2>
+                <p>Registered suppliers</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Active Suppliers</span>
+                    <div class="stat-icon green">✓</div>
+                </div>
+                <h2 id="active-suppliers">0</h2>
+                <p>Currently active suppliers</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Inactive Suppliers</span>
+                    <div class="stat-icon orange">!</div>
+                </div>
+                <h2 id="inactive-suppliers">0</h2>
+                <p>Currently inactive suppliers</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Products Supplied</span>
+                    <div class="stat-icon blue">▤</div>
+                </div>
+                <h2 id="total-products">0</h2>
+                <p>Products associated with suppliers</p>
+            </div>
+
+        </section>
+
+        <!-- Supplier Table -->
+        <section class="content-card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h2>All Suppliers</h2>
+                    <p>View, search, and manage supplier information.</p>
+                </div>
+
+                <div class="table-actions">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text"
+                               id="search-input"
+                               placeholder="Search suppliers...">
+                    </div>
+
+                    <button class="secondary-btn"
+                            id="reset-btn"
+                            type="button">
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>SUPPLIER</th>
+                            <th>COMPANY</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>PRODUCTS</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="supplier-table-body">
+                        <!-- JavaScript displays suppliers here -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <p id="table-count">Showing 0 suppliers</p>
+                <span>Inventory Management System</span>
+            </div>
+
+        </section>
+
+        <!-- Add/Edit Supplier Modal -->
+        <div class="modal-overlay" id="supplier-modal">
+
+            <div class="modal">
+
+                <div class="modal-header">
+
+                    <div>
+                        <h2 id="modal-title">Add Supplier</h2>
+                        <p>Enter the supplier information below.</p>
+                    </div>
+
+                    <button class="close-btn"
+                            id="close-modal"
+                            type="button">&times;</button>
+
+                </div>
+
+                <form id="supplier-form">
+
+                    <input type="hidden" id="edit-index" value="-1">
+
+                    <div class="form-group">
+                        <label for="supplier-name">Supplier Name *</label>
+                        <input type="text"
+                               id="supplier-name"
+                               placeholder="Enter supplier name"
+                               maxlength="60"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company-name">Company Name *</label>
+                        <input type="text"
+                               id="company-name"
+                               placeholder="Enter company name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="supplier-email">Email *</label>
+                            <input type="email"
+                                   id="supplier-email"
+                                   placeholder="supplier@example.com"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="supplier-phone">Phone *</label>
+                            <input type="tel"
+                                   id="supplier-phone"
+                                   placeholder="10-digit phone number"
+                                   pattern="[0-9]{10}"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supplier-address">Address *</label>
+                        <textarea id="supplier-address"
+                                  placeholder="Enter supplier address"
+                                  rows="3"
+                                  maxlength="200"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supplier-status">Status</label>
+                        <select id="supplier-status">
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-actions">
+
+                        <button class="secondary-btn"
+                                id="cancel-btn"
+                                type="button">
+                            Cancel
+                        </button>
+
+                        <button class="primary-btn"
+                                id="save-btn"
+                                type="submit">
+                            Save Supplier
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Notification -->
+        <div class="toast" id="toast"></div>
+
+    </main>
+
+</div>
+
+<script src="js/suppliers.js"></script>
+
+</body>
+</html>

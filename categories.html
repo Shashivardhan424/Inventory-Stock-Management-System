@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Inventory Management</title>
+    <link rel="stylesheet" href="css/categories.css">
+</head>
+<body>
+
+<div class="app-container">
+
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">IS</div>
+        <div>
+            <h2>StockFlow</h2>
+            <p>Inventory System</p>
+        </div>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item">
+            <span class="menu-icon">▦</span> Dashboard
+        </a>
+
+        <a href="products.html" class="menu-item">
+            <span class="menu-icon">▤</span> Products
+        </a>
+
+        <a href="categories.html" class="menu-item active">
+            <span class="menu-icon">▧</span> Categories
+        </a>
+
+        <a href="suppliers.html" class="menu-item">
+            <span class="menu-icon">♙</span> Suppliers
+        </a>
+
+        <a href="stock-management.html" class="menu-item">
+            <span class="menu-icon">⇄</span> Stock Management
+        </a>
+
+        <a href="activity-logs.html" class="menu-item">
+            <span class="menu-icon">☷</span> Activity Logs
+        </a>
+        
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="profile-avatar">A</div>
+        <div class="profile-info">
+            <h4>Admin User</h4>
+            <p>Administrator</p>
+        </div>
+    </div>
+     
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <div>
+            <h2>Categories Management</h2>
+            <p>Organize and manage your product categories.</p>
+        </div>
+
+        <div class="topbar-right">
+            <button class="notification-btn" id="notification-btn"
+                    type="button" title="Notifications">♧</button>
+            <div class="topbar-avatar">A</div>
+        </div>
+    </header>
+
+    <!-- Page Heading -->
+    <section class="page-heading">
+        <div>
+            <h1>Categories</h1>
+            <p>Manage categories and track the products assigned to them.</p>
+        </div>
+
+        <button class="primary-btn" id="add-category-btn" type="button">
+            <span>＋</span> Add Category
+        </button>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Categories</span>
+                <div class="stat-icon purple">▧</div>
+            </div>
+            <h2 id="total-categories">0</h2>
+            <p>Categories in your inventory</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Products</span>
+                <div class="stat-icon blue">▤</div>
+            </div>
+            <h2 id="total-products">0</h2>
+            <p>Products across all categories</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Largest Category</span>
+                <div class="stat-icon green">↗</div>
+            </div>
+            <h2 class="largest-category" id="largest-category">—</h2>
+            <p>Category with the most products</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Empty Categories</span>
+                <div class="stat-icon orange">!</div>
+            </div>
+            <h2 id="empty-categories">0</h2>
+            <p>Categories without products</p>
+        </div>
+
+    </section>
+
+    <!-- Category Table -->
+    <section class="content-card">
+
+        <div class="table-heading">
+            <div>
+                <h2>All Categories</h2>
+                <p>View, search, and manage your categories.</p>
+            </div>
+
+            <div class="table-actions">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" id="search-input"
+                           placeholder="Search categories...">
+                </div>
+
+                <button class="secondary-btn" id="reset-btn" type="button">
+                    Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>CATEGORY</th>
+                        <th>DESCRIPTION</th>
+                        <th>PRODUCT COUNT</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="category-table-body">
+                    <!-- JavaScript displays categories here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <p id="table-count">Showing 0 categories</p>
+            <span>Inventory Management System</span>
+        </div>
+
+    </section>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="category-modal">
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-title">Add Category</h2>
+                    <p>Enter the category details below.</p>
+                </div>
+                <button class="close-btn" id="close-modal"
+                        type="button">&times;</button>
+            </div>
+
+            <form id="category-form">
+
+                <input type="hidden" id="edit-index" value="-1">
+
+                <div class="form-group">
+                    <label for="category-name">Category Name *</label>
+                    <input type="text" id="category-name"
+                           placeholder="Enter category name"
+                           maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category-description">Description *</label>
+                    <textarea id="category-description"
+                              placeholder="Enter category description"
+                              rows="4" maxlength="200"
+                              required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="category-status">Status</label>
+                    <select id="category-status">
+                      <option value="ACTIVE">Active</option>
+                      <option value="INACTIVE">Inactive</option>
+                      </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="secondary-btn" id="cancel-btn"
+                            type="button">Cancel</button>
+                    <button class="primary-btn" type="submit"
+                            id="save-btn">Save Category</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="toast" id="toast"></div>
+
+</main>
+
+
+</div>
+
+<script src="js/categories.js"></script>
+
+</body>
+</html>

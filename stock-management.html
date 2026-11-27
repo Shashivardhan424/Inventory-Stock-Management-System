@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Management | Inventory System</title>
+
+    <link rel="stylesheet" href="css/stock-management.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">IS</div>
+                <h2>Stock<span>Flow</span></h2>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="products.html" class="nav-link">
+                    <span>📦</span> Products
+                </a>
+
+                <a href="categories.html" class="nav-link">
+                    <span>▤</span> Categories
+                </a>
+
+                <a href="suppliers.html" class="nav-link">
+                    <span>♧</span> Suppliers
+                </a>
+
+                <a href="stock-management.html" class="nav-link active">
+                    <span>⇄</span> Stock Management
+                </a>
+
+                <a href="activity-logs.html" class="nav-link">
+                    <span>◷</span> Activity Logs
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-avatar">A</div>
+                <div class="user-info">
+                    <h4>Admin User</h4>
+                    <p>Administrator</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h1>Stock Management</h1>
+                    <p>Manage stock additions, removals and transactions.</p>
+                </div>
+
+                <div class="header-right">
+                    <span class="status-dot"></span>
+                    <span>Inventory System</span>
+                </div>
+            </header>
+
+            <!-- Stock Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <div>
+                        <p>Total Stock Units</p>
+                        <h2 id="totalStock">0</h2>
+                        <span class="stat-description">Units currently available</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">↗</div>
+                    <div>
+                        <p>Total Stock Added</p>
+                        <h2 id="totalStockIn">0</h2>
+                        <span class="stat-description">Units added in transactions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">↘</div>
+                    <div>
+                        <p>Total Stock Removed</p>
+                        <h2 id="totalStockOut">0</h2>
+                        <span class="stat-description">Units removed in transactions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">⇄</div>
+                    <div>
+                        <p>Total Transactions</p>
+                        <h2 id="totalTransactions">0</h2>
+                        <span class="stat-description">Stock movement records</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Stock Action Section -->
+            <section class="action-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Stock Operations</h2>
+                        <p>Add new stock or remove available stock.</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="addStockBtn">
+                        + Add Stock
+                    </button>
+
+                    <button class="btn btn-danger" id="removeStockBtn">
+                        − Remove Stock
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Current Inventory -->
+            <section class="table-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Current Inventory</h2>
+                        <p>Available quantity for each product.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Available Stock</th>
+                                <th>Stock Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryTable">
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Transaction History -->
+            <section class="table-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Transaction History</h2>
+                        <p>Track all stock additions and removals.</p>
+                    </div>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="filter-section">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search product or transaction ID..."
+                        >
+                    </div>
+
+                    <select id="typeFilter">
+                        <option value="all">All Transactions</option>
+                        <option value="IN">Stock In</option>
+                        <option value="OUT">Stock Out</option>
+                    </select>
+
+                    <button class="btn btn-secondary" id="resetBtn">
+                        Reset
+                    </button>
+
+                </div>
+
+                <!-- Transactions Table -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Product</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Date & Time</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 transactions</span>
+                </div>
+
+            </section>
+
+            <footer>
+                Inventory & Stock Management System
+                <span>© 2026 All Rights Reserved</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Stock Operation Modal -->
+    <div class="modal-overlay" id="stockModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Add Stock</h2>
+                    <p>Enter the stock transaction details.</p>
+                </div>
+
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+
+            <form id="stockForm">
+
+                <input type="hidden" id="transactionType">
+
+                <div class="form-group">
+                    <label for="productSelect">Select Product</label>
+                    <select id="productSelect" required>
+                        <option value="">Choose a product</option>
+                    </select>
+                </div>
+
+                <div class="available-stock" id="availableStock">
+                    Select a product to view available stock.
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        min="1"
+                        step="1"
+                        placeholder="Enter quantity"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="remarks">Remarks</label>
+                    <textarea
+                        id="remarks"
+                        rows="3"
+                        placeholder="Enter transaction remarks"
+                        maxlength="150"
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Add Stock
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/stock-management.js"></script>
+
+</body>
+</html>

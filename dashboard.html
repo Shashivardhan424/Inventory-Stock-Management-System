@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InventoryPro | Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- Main Layout -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">I</div>
+                <h2>InventoryPro</h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item active">
+                    <span class="menu-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="products.html" class="menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">▤</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="suppliers.html" class="menu-item">
+                    <span class="menu-icon">♧</span>
+                    <span>Suppliers</span>
+                </a>
+
+                <a href="stock-management.html" class="menu-item">
+                    <span class="menu-icon">⇄</span>
+                    <span>Stock Management</span>
+                </a>
+
+                <a href="activity-logs.html" class="menu-item">
+                    <span class="menu-icon">◷</span>
+                    <span>Activity Logs</span>
+                </a>
+
+    
+
+            </nav>
+             
+                  
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+                  
+
+                <div class="user-profile">
+
+                    
+                    <div class="user-avatar">A</div>
+                    
+                      
+                   <div class="user-details">
+                   <h4 class="logged-username">User</h4>
+                        <p>Inventory User</p>
+                   </div>
+
+                    <span class="profile-menu">⋮</span>
+                </div>
+                  <a href="#" onclick="logoutUser(); return false;" class="logout-btn">
+                    
+                    <span><b>LOGOUT</b></span>
+                </a>
+                
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Navigation -->
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's what's happening with your inventory.</p>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" title="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-user">
+                        <div class="user-avatar">A</div>
+
+                        <div>
+                         <h4 class="logged-username">User</h4>
+                              <p>Inventory User</p>
+                                </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span class="stat-title">Total Products</span>
+                            <div class="stat-icon blue">▦</div>
+                        </div>
+
+                        <h2>1,248</h2>
+
+                        <p class="stat-description">
+                            <span class="stat-neutral">Inventory items</span>
+                            currently registered
+                        </p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span class="stat-title">Total Categories</span>
+                            <div class="stat-icon purple">▤</div>
+                        </div>
+
+                        <h2>24</h2>
+
+                        <p class="stat-description">
+                            <span class="stat-neutral">Product groups</span>
+                            available
+                        </p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span class="stat-title">Total Suppliers</span>
+                            <div class="stat-icon orange">♧</div>
+                        </div>
+
+                        <h2>86</h2>
+
+                        <p class="stat-description">
+                            <span class="stat-neutral">Registered suppliers</span>
+                            in the system
+                        </p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span class="stat-title">Stock Transactions</span>
+                            <div class="stat-icon green">⇄</div>
+                        </div>
+
+                        <h2>356</h2>
+
+                        <p class="stat-description">
+                            <span class="stat-neutral">Stock movements</span>
+                            recorded
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+
+                    <!-- Stock Movement Chart -->
+                    <div class="content-card stock-chart-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Stock Movement</h3>
+                                <p>Overview of inventory movement</p>
+                            </div>
+
+                            <select id="stock-period">
+                                <option value="week">Last 7 days</option>
+                                <option value="month">Last 30 days</option>
+                                <option value="year">Last 12 months</option>
+                            </select>
+
+                        </div>
+
+                        <div class="chart-summary">
+
+                            <div>
+                                <p>Total Stock In</p>
+                                <h2 class="stock-in-value">2,450</h2>
+                            </div>
+
+                            <div>
+                                <p>Total Stock Out</p>
+                                <h2 class="stock-out-value">1,820</h2>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-container">
+
+                            <div class="y-axis">
+                                <span>300</span>
+                                <span>250</span>
+                                <span>200</span>
+                                <span>150</span>
+                                <span>100</span>
+                                <span>50</span>
+                            </div>
+
+                            <div class="chart-area">
+
+                                <div class="chart-grid-lines">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <svg class="stock-chart" viewBox="0 0 700 220"
+                                    preserveAspectRatio="none">
+
+                                    <defs>
+                                        <linearGradient id="stockFill" x1="0" y1="0"
+                                            x2="0" y2="1">
+
+                                            <stop offset="0%"
+                                                stop-color="#4f7cff"
+                                                stop-opacity="0.25" />
+
+                                            <stop offset="100%"
+                                                stop-color="#4f7cff"
+                                                stop-opacity="0" />
+
+                                        </linearGradient>
+                                    </defs>
+
+                                    <path
+                                        d="M0,160 L100,125 L200,145 L300,80 L400,105 L500,45 L600,75 L700,25 L700,220 L0,220 Z"
+                                        fill="url(#stockFill)" />
+
+                                    <path
+                                        d="M0,160 L100,125 L200,145 L300,80 L400,105 L500,45 L600,75 L700,25"
+                                        fill="none"
+                                        stroke="#4f7cff"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round" />
+
+                                    <path
+                                        d="M0,190 L100,165 L200,180 L300,140 L400,155 L500,120 L600,145 L700,110"
+                                        fill="none"
+                                        stroke="#a78bfa"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round" />
+
+                                </svg>
+
+                                <div class="chart-labels">
+                                    <span>Mon</span>
+                                    <span>Tue</span>
+                                    <span>Wed</span>
+                                    <span>Thu</span>
+                                    <span>Fri</span>
+                                    <span>Sat</span>
+                                    <span>Sun</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="chart-legend">
+
+                            <span>
+                                <i class="legend-dot blue-dot"></i>
+                                Stock In
+                            </span>
+
+                            <span>
+                                <i class="legend-dot purple-dot"></i>
+                                Stock Out
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Inventory Summary -->
+                    <div class="content-card inventory-summary-card">
+
+                        <div class="card-header">
+                            <div>
+                                <h3>Inventory Summary</h3>
+                                <p>Current inventory distribution</p>
+                            </div>
+                        </div>
+
+                        <div class="donut-container">
+
+                            <div class="donut-chart">
+                                <div class="donut-center">
+                                    <h2>1,248</h2>
+                                    <p>Total Items</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="inventory-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-label">
+                                    <i class="legend-dot blue-dot"></i>
+                                    Electronics
+                                </span>
+                                <strong>35%</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-label">
+                                    <i class="legend-dot purple-dot"></i>
+                                    Accessories
+                                </span>
+                                <strong>25%</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-label">
+                                    <i class="legend-dot orange-dot"></i>
+                                    Furniture
+                                </span>
+                                <strong>20%</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-label">
+                                    <i class="legend-dot green-dot"></i>
+                                    Other
+                                </span>
+                                <strong>20%</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Bottom Section -->
+                <div class="bottom-grid">
+
+                    <!-- Recent Activity -->
+                    <div class="content-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Recent Activity</h3>
+                                <p>Latest actions performed in the system</p>
+                            </div>
+
+                            <a href="activity-logs.html" class="view-all">
+                                View All
+                            </a>
+
+                        </div>
+
+                        <div class="activity-list">
+
+                            <div class="activity-item">
+                                <div class="activity-icon activity-blue">+</div>
+
+                                <div class="activity-details">
+                                    <h4>New product added</h4>
+                                    <p>Wireless Mouse was added to inventory</p>
+                                    <span>Today, 10:30 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon activity-green">⇧</div>
+
+                                <div class="activity-details">
+                                    <h4>Stock updated</h4>
+                                    <p>25 units added to Keyboard inventory</p>
+                                    <span>Today, 09:45 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon activity-orange">✎</div>
+
+                                <div class="activity-details">
+                                    <h4>Product updated</h4>
+                                    <p>Monitor product details were updated</p>
+                                    <span>Yesterday, 04:20 PM</span>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon activity-purple">♧</div>
+
+                                <div class="activity-details">
+                                    <h4>Supplier registered</h4>
+                                    <p>Tech Solutions was registered</p>
+                                    <span>Yesterday, 02:15 PM</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Recent Products -->
+                    <div class="content-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Recent Products</h3>
+                                <p>Recently added inventory items</p>
+                            </div>
+
+                            <a href="products.html" class="view-all">
+                                View All
+                            </a>
+
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Quantity</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <div class="product-icon product-blue">M</div>
+                                                <span>Wireless Mouse</span>
+                                            </div>
+                                        </td>
+
+                                        <td>Electronics</td>
+
+                                        <td>
+                                            <span class="quantity-badge">120</span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <div class="product-icon product-purple">K</div>
+                                                <span>Keyboard</span>
+                                            </div>
+                                        </td>
+
+                                        <td>Accessories</td>
+
+                                        <td>
+                                            <span class="quantity-badge">85</span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <div class="product-icon product-orange">M</div>
+                                                <span>Monitor</span>
+                                            </div>
+                                        </td>
+
+                                        <td>Electronics</td>
+
+                                        <td>
+                                            <span class="quantity-badge">42</span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <div class="product-icon product-green">H</div>
+                                                <span>Headphones</span>
+                                            </div>
+                                        </td>
+
+                                        <td>Accessories</td>
+
+                                        <td>
+                                            <span class="quantity-badge">67</span>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <footer class="dashboard-footer">
+                    <p>© 2026 InventoryPro. Inventory & Stock Management System.</p>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+

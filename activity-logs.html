@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activity Logs | Inventory System</title>
+
+    <link rel="stylesheet" href="css/activity-logs.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">IS</div>
+                <h2>Stock<span>Flow</span></h2>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="products.html" class="nav-link">
+                    <span>📦</span>
+                    Products
+                </a>
+
+                <a href="categories.html" class="nav-link">
+                    <span>▤</span>
+                    Categories
+                </a>
+
+                <a href="suppliers.html" class="nav-link">
+                    <span>♧</span>
+                    Suppliers
+                </a>
+
+                <a href="stock-management.html" class="nav-link">
+                    <span>⇄</span>
+                    Stock Management
+                </a>
+
+                <a href="activity-logs.html" class="nav-link active">
+                    <span>◷</span>
+                    Activity Logs
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="user-avatar">A</div>
+
+                <div class="user-info">
+                    <h4>Admin User</h4>
+                    <p>Administrator</p>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Activity Logs</h1>
+                    <p>Monitor user activities and system operations.</p>
+                </div>
+
+                <div class="header-right">
+                    <span class="status-dot"></span>
+                    <span>Inventory System</span>
+                </div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        ◷
+                    </div>
+
+                    <div>
+                        <p>Total Activities</p>
+                        <h2 id="totalActivities">0</h2>
+                        <span class="stat-description">
+                            All recorded activities
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        ⇥
+                    </div>
+
+                    <div>
+                        <p>Login Activities</p>
+                        <h2 id="loginActivities">0</h2>
+                        <span class="stat-description">
+                            Login and logout records
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        +
+                    </div>
+
+                    <div>
+                        <p>Create Activities</p>
+                        <h2 id="createActivities">0</h2>
+                        <span class="stat-description">
+                            New records created
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ✎
+                    </div>
+
+                    <div>
+                        <p>Update & Delete</p>
+                        <h2 id="modifyActivities">0</h2>
+                        <span class="stat-description">
+                            Modified or deleted records
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Activity History -->
+            <section class="table-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Activity History</h2>
+                        <p>
+                            Review actions performed by users in the system.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Search and Filters -->
+                <div class="filter-section">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search username, activity ID or description..."
+                        >
+
+                    </div>
+
+
+                    <select id="moduleFilter">
+
+                        <option value="all">All Modules</option>
+                        <option value="Authentication">Authentication</option>
+                        <option value="Dashboard">Dashboard</option>
+                        <option value="Products">Products</option>
+                        <option value="Categories">Categories</option>
+                        <option value="Suppliers">Suppliers</option>
+                        <option value="Stock Management">Stock Management</option>
+
+                    </select>
+
+
+                    <select id="actionFilter">
+
+                        <option value="all">All Actions</option>
+                        <option value="Login">Login</option>
+                        <option value="Logout">Logout</option>
+                        <option value="Create">Create</option>
+                        <option value="Update">Update</option>
+                        <option value="Delete">Delete</option>
+                        <option value="View">View</option>
+
+                    </select>
+
+
+                    <button class="btn btn-secondary" id="resetBtn">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <!-- Activity Table -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Activity ID</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Module</th>
+                                <th>Description</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="activityTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Table Footer -->
+                <div class="table-footer">
+
+                    <span id="recordCount">
+                        Showing 0 activities
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+
+                <span>Inventory & Stock Management System</span>
+
+                <span>© 2026 All Rights Reserved</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/activity-logs.js"></script>
+
+</body>
+</html>

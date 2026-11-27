@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InventoryPro | Products</title>
+
+    <link rel="stylesheet" href="css/products.css">
+</head>
+
+<body>
+              
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">I</div>
+                <h2>InventoryPro</h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="products.html" class="menu-item active">
+                    <span class="menu-icon">📦</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">▤</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="suppliers.html" class="menu-item">
+                    <span class="menu-icon">♧</span>
+                    <span>Suppliers</span>
+                </a>
+
+                <a href="stock-management.html" class="menu-item">
+                    <span class="menu-icon">⇄</span>
+                    <span>Stock Management</span>
+                </a>
+
+                <a href="activity-logs.html" class="menu-item">
+                    <span class="menu-icon">◷</span>
+                    <span>Activity Logs</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+
+                    <div class="user-details">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+
+                    <span class="profile-menu">⋮</span>
+                </div>
+
+            </div>
+             <a href="#" onclick="logoutUser(); return false;" class="logout-btn">
+                    
+                    <span><b>LOGOUT</b></span>
+                </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <h1>Products</h1>
+                    <p>Manage your inventory products in one place.</p>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" id="notification-btn"
+                        title="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-user">
+                        <div class="user-avatar">A</div>
+
+                        <div>
+                            <h4>Admin User</h4>
+                            <p>Administrator</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Products Content -->
+            <section class="page-content">
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Products</span>
+                            <div class="stat-icon blue">▦</div>
+                        </div>
+                        <h2 id="total-products">6</h2>
+                        <p>Products registered</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Units</span>
+                            <div class="stat-icon purple">📦</div>
+                        </div>
+                        <h2 id="total-units">642</h2>
+                        <p>Units in inventory</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Inventory Value</span>
+                            <div class="stat-icon green">₹</div>
+                        </div>
+                        <h2 id="inventory-value">₹0</h2>
+                        <p>Total stock value</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Categories</span>
+                            <div class="stat-icon orange">▤</div>
+                        </div>
+                        <h2 id="total-categories">5</h2>
+                        <p>Different categories</p>
+                    </div>
+
+                </div>
+
+                <!-- Product Table Card -->
+                <div class="content-card">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>All Products</h2>
+                            <p>View and manage your products.</p>
+                        </div>
+
+                        <button class="primary-button" id="add-product-btn">
+                            <span>+</span> Add Product
+                        </button>
+
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+
+                            <input type="text" id="search-input"
+                                placeholder="Search products...">
+                        </div>
+
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Stationery">Stationery</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <button class="secondary-button" id="reset-btn">
+                            Reset
+                        </button>
+
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>PRODUCT</th>
+                                    <th>PRODUCT ID</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>QUANTITY</th>
+                                    <th>SUPPLIER</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="product-table-body">
+                            </tbody>
+
+                        </table>
+
+                        <div class="empty-state" id="empty-state">
+                            <div>📦</div>
+                            <h3>No products found</h3>
+                            <p>Try another search or add a new product.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- Table Footer -->
+                    <div class="table-footer">
+                        <p id="product-count">Showing 6 products</p>
+                    </div>
+
+                </div>
+
+                <!-- Add / Edit Product Modal -->
+                <div class="modal-overlay" id="product-modal">
+
+                    <div class="modal">
+
+                        <div class="modal-header">
+                            <div>
+                                <h2 id="modal-title">Add New Product</h2>
+                                <p>Enter the product information below.</p>
+                            </div>
+
+                            <button class="close-button"
+                                id="close-modal">&times;</button>
+                        </div>
+
+                        <form id="product-form" action="http://localhost:8082/BACKEND/InventoryController">
+
+                            <input type="hidden" id="edit-index">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="product-name">
+                                        Product Name *
+                                    </label>
+
+                                    <input type="text" id="product-name"
+                                        placeholder="Enter product name"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="product-category">
+                                        Category *
+                                    </label>
+
+                                   <select id="product-category" required>
+                                  <option value="">Select category</option>
+                                  <option value="1">Electronics</option>
+                                  </select>
+
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="product-price">
+                                        Price (₹) *
+                                    </label>
+
+                                    <input type="number" id="product-price"
+                                        placeholder="Enter price"
+                                        min="0.01" step="0.01" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="product-quantity">
+                                        Quantity *
+                                    </label>
+
+                                    <input type="number" id="product-quantity"
+                                        placeholder="Enter quantity"
+                                        min="0" step="1" required>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="product-supplier">
+                                        Supplier *
+                                    </label>
+
+                                    <select id="product-supplier" required>
+                                     <option value="">Select supplier</option>
+                                     <option value="1">Rahul Sharma - Tech Solutions</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+
+                                <button type="button"
+                                    class="secondary-button"
+                                    id="cancel-btn">
+                                    Cancel
+                                </button>
+
+                                <button type="submit" class="primary-button">
+                                    Save Product
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <footer class="page-footer">
+                    InventoryPro | Inventory & Stock Management System
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/products.js"></script>
+
+</body>
+
+</html>
+
