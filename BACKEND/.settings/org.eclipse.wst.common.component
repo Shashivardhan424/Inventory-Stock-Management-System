@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+        
+    <wb-module deploy-name="BACKEND">
+                
+        <wb-resource deploy-path="/" source-path="/src/main/webapp" tag="defaultRootSource"/>
+                
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+        <dependent-module archiveName="stock_con.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/SHASHIVARDHAN/OneDrive/Desktop/stock_con.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="mysql-connector-j-26.7.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/SHASHIVARDHAN/OneDrive/Desktop/mysql-connector-j-26.7.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="com.myconnection.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/com.myconnection/com.myconnection">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="stock_jdbc_con.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/SHASHIVARDHAN/OneDrive/Desktop/stock_jdbc_con.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="com.jdbcCon.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/com.jdbcCon/com.jdbcCon">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+                
+        <property name="context-root" value="BACKEND"/>
+                
+        <property name="java-output-path" value="/BACKEND/build/classes"/>
+            
+    </wb-module>
+    
+</project-modules>
